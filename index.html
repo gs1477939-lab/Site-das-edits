@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoEdit Cyber</title>
+    <style>
+        /* Estilos Cyber */
+        body {
+            margin: 0;
+            background: #000;
+            font-family: 'Orbitron', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Engrenagem */
+        .cyber-gear {
+            width: 50px;
+            height: 50px;
+            background: #0ff;
+            border-radius: 50%;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            cursor: pointer;
+            animation: pulse 2s infinite, rotate 4s linear infinite;
+            box-shadow: 0 0 15px #0ff;
+        }
+
+        .gear-inner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #000;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+
+        /* Menu */
+        .cyber-menu {
+            position: fixed;
+            bottom: 90px;
+            right: -300px;
+            width: 250px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #0ff;
+            transition: right 0.3s ease-out;
+        }
+
+        .cyber-menu.active {
+            right: 20px;
+        }
+
+        .menu-item {
+            padding: 15px;
+            border-bottom: 1px solid #0ff;
+            cursor: pointer;
+            color: #0ff;
+        }
+
+        .menu-item:hover {
+            background: rgba(0, 255, 255, 0.1);
+        }
+
+        /* Animações */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; box-shadow: 0 0 25px #0ff; }
+            100% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Engrenagem -->
+    <div class="cyber-gear" id="gearButton">
+        <div class="gear-inner"></div>
+    </div>
+
+    <!-- Menu -->
+    <div id="cyberMenu" class="cyber-menu">
+        <div class="menu-item" onclick="alert('Modo IA Ativado!')">
+            ⚙️ AutoEdit Pro
+        </div>
+        <div class="menu-item" onclick="alert('Conectando ao TikTok...')">
+            📱 Postagem Auto
+        </div>
+    </div>
+
+    <!-- Scripts Unificados -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+    <script>
+        // Controle da Engrenagem
+        document.getElementById('gearButton').addEventListener('click', () => {
+            const menu = document.getElementById('cyberMenu');
+            menu.classList.toggle('active');
+            new Howl({ src: ['https://assets.mixkit.co/active_storage/sfx/2863/2863.wav'] }).play();
+        });
+
+        // Cena 3D
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const geometry = new THREE.BoxGeometry();
+        const material = new THREE.MeshBasicMaterial({ 
+            color: 0x00ff00,
+            wireframe: true 
+        });
+        const cube = new THREE.Mesh(geometry, material);
+        scene.add(cube);
+        camera.position.z = 5;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            cube.rotation.x += 0.01;
+            cube.rotation.y += 0.01;
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>
